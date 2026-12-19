@@ -23,6 +23,21 @@ uv run python -m unittest test_main    # run the tool-logic tests
 
 Set `MISTRAL_API_KEY` in `.env` (from [Studio API keys](https://console.mistral.ai/api-keys)). `.env` is git-ignored: never commit it.
 
+## Run locally on the Free plan
+
+The default model is `mistral-small-latest`, which is available on the Free plan. Managed
+deployment on Mistral Cloud (`agents deploy`) requires pay-as-you-go or a paid plan; to run
+without paying, self-host on your own machine:
+
+```bash
+git clone <this-repository> && cd data-analyst-agent
+mistral login          # browser sign-in, or set MISTRAL_API_KEY in .env
+uv run agents chat     # chat in this process
+uv run agents serve    # or run as a durable worker under your personal account
+```
+
+The session user must have connected `google_drive_mcp` in Studio to read Drive files.
+
 ## Deploy
 
 The agent is deployed Mistral-managed from the pushed commit:
