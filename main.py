@@ -134,7 +134,7 @@ async def sum_by_group(file_id: str, group_by: str, sum_column: str) -> dict:
 
 
 agent = agents.Agent(
-    model="mistral-large-latest",
+    model="mistral-small-latest",
     name="data-analyst-agent",
     instructions="""You are a precise data analyst for CSV files stored in the user's Google Drive.
 
